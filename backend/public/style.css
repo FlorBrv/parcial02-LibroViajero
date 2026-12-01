@@ -1,0 +1,85 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    /* Decoración degradé suave en la esquina superior derecha */
+    background-image: radial-gradient(
+        circle at 92% 8%,
+        rgba(207, 86, 127, 0.22) 0%,
+        rgba(253, 241, 200, 0.45) 30%,
+        rgba(255, 255, 255, 0) 58%
+    );
+    background-repeat: no-repeat;
+    color: #3a1f2b;
+}
+
+main {
+    flex: 1;
+}
+
+.titulo-principal {
+    color: #8c1747;
+}
+
+.texto-descripcion {
+    color: #543341;
+}
+
+.logo-hero {
+    width: 100%;
+    max-width: 460px;
+}
+
+.btn-principal {
+    background-color: #9b1c52;
+    border-color: #9b1c52;
+    color: #ffffff;
+}
+
+.btn-principal:hover {
+    background-color: #7d1541;
+    border-color: #7d1541;
+    color: #ffffff;
+}
+
+.btn-secundario {
+    background-color: #cf567f;
+    border-color: #cf567f;
+    color: #ffffff;
+}
+
+.btn-secundario:hover {
+    background-color: #b44269;
+    border-color: #b44269;
+    color: #ffffff;
+}
+
+.seccion-titulo,
+.titulo-tarjeta {
+    color: #8c1747;
+}
+
+.tarjeta-api {
+    background-color: #ffffff;
+    border: 1px solid #f0d7e0;
+}
+
+.tabla-encabezado {
+    background-color: #f9e6ee;
+    color: #6b1337;
+}
+
+a {
+    color: #9b1c52;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #6b1337;
+    text-decoration: underline;
+}
+
+.pie-pagina {
+    background-color: #3b1222;
+}

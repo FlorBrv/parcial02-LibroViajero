@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API LibroViajero</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container my-5">
+        <header class="hero py-3 mb-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                    <h1 class="display-6 fw-bold titulo-principal mb-3">
+                        Los libros no terminan en la última página, comienzan un nuevo viaje.
+                    </h1>
+                    <p class="lead texto-descripcion mb-4">
+                        <strong class="fw-bold">LibroViajero</strong> es una plataforma diseñada para fomentar la circulación de libros físicos, permitiendo que cada ejemplar encuentre nuevos lectores y continúe su recorrido. <br>
+
+                        Cada usuario podrá registrar sus libros y poner sus ejemplares a disposición de la comunidad. A través de una identificación única, será posible conocer su disponibilidad, ubicación y seguir su recorrido a medida que pasa de un lector a otro. <br>
+
+                        La iniciativa busca promover el acceso a la lectura, la reutilización de libros y el consumo responsable.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="/api/libros" target="_blank" class="btn btn-principal">Ver libros</a>
+                        <a href="/api/ejemplares?estado=disponible" target="_blank" class="btn btn-secundario">Ejemplares disponibles</a>     
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="Logo.png" alt="Ilustración de LibroViajero" class="img-fluid logo-hero">
+                </div>
+            </div>
+        </header>
+
+        <!-- Accesos directos a los endpoints GET -->
+        <section class="mb-5">
+            <h2 class="h4 seccion-titulo mb-3">Accesos rápidos a la API (GET)</h2>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="card tarjeta-api h-100 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h5 card-title titulo-tarjeta">Usuarios</h3>
+                            <p class="card-text text-muted small">Lectores que registran ejemplares físicos.</p>
+                            <ul class="list-unstyled mb-0">
+                                <li><a href="/api/usuarios" target="_blank">/api/usuarios</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card tarjeta-api h-100 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h5 card-title titulo-tarjeta">Libros</h3>
+                            <p class="card-text text-muted small">Catálogo general, filtros y búsqueda por título.</p>
+                            <ul class="list-unstyled mb-0">
+                                <li><a href="/api/libros" target="_blank">/api/libros</a></li>
+                                <li><a href="/api/libros?genero=Novela" target="_blank">/api/libros?genero=Novela</a></li>
+                                <li><a href="/api/libros?titulo=rayuela" target="_blank">/api/libros?titulo=rayuela</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card tarjeta-api h-100 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h5 card-title titulo-tarjeta">Ejemplares</h3>
+                            <p class="card-text text-muted small">Copias físicas, estado y ubicación actual.</p>
+                            <ul class="list-unstyled mb-0">
+                                <li><a href="/api/ejemplares" target="_blank">/api/ejemplares</a></li>
+                                <li><a href="/api/ejemplares?estado=disponible" target="_blank">/api/ejemplares?estado=disponible</a></li>
+                                <li><a href="/api/ejemplares?ubicacion=CABA" target="_blank">/api/ejemplares?ubicacion=CABA</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Documentación de todos los endpoints -->
+        <section id="endpoints" class="mb-4">
+            <h2 class="h4 seccion-titulo mb-3">Listado completo de endpoints</h2>
+            <div class="table-responsive rounded-3 shadow-sm">
+                <table class="table table-bordered table-hover align-middle bg-white mb-0">
+                    <thead class="tabla-encabezado">
+                        <tr>
+                            <th>Método</th>
+                            <th>Endpoint</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td><code><a href="/api/usuarios" target="_blank">/api/usuarios</a></code></td>
+                            <td>Listar todos los usuarios</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td><code>/api/usuarios/:id</code></td>
+                            <td>Obtener un usuario por ID</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td><code>/api/usuarios</code></td>
+                            <td>Crear un nuevo usuario</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-warning text-dark">PUT</span></td>
+                            <td><code>/api/usuarios/:id</code></td>
+                            <td>Actualizar un usuario existente</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-danger">DELETE</span></td>
+                            <td><code>/api/usuarios/:id</code></td>
+                            <td>Eliminar un usuario (si no tiene ejemplares asociados)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td><code><a href="/api/libros" target="_blank">/api/libros</a></code></td>
+                            <td>Listar libros (acepta filtros <code>?titulo=</code>, <code>?autor=</code>, <code>?genero=</code>)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td><code>/api/libros/:id</code></td>
+                            <td>Obtener un libro por ID</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td><code>/api/libros/:id/ejemplares</code></td>
+                            <td>Listar los ejemplares de un libro (acepta <code>?estado=</code>)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td><code>/api/libros</code></td>
+                            <td>Crear un nuevo libro</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-warning text-dark">PUT</span></td>
+                            <td><code>/api/libros/:id</code></td>
+                            <td>Actualizar un libro existente</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-danger">DELETE</span></td>
+                            <td><code>/api/libros/:id</code></td>
+                            <td>Eliminar un libro (si no tiene ejemplares asociados)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td><code><a href="/api/ejemplares" target="_blank">/api/ejemplares</a></code></td>
+                            <td>Listar ejemplares (acepta filtros <code>?estado=</code>, <code>?ubicacion=</code>, <code>?codigo=</code>)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td><code>/api/ejemplares/:id</code></td>
+                            <td>Obtener un ejemplar por ID</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td><code>/api/ejemplares</code></td>
+                            <td>Registrar un nuevo ejemplar físico</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-warning text-dark">PUT</span></td>
+                            <td><code>/api/ejemplares/:id</code></td>
+                            <td>Actualizar estado, ubicación o datos de un ejemplar</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-danger">DELETE</span></td>
+                            <td><code>/api/ejemplares/:id</code></td>
+                            <td>Eliminar un ejemplar por ID</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-pagina text-white py-3 mt-auto">
+        <div class="container text-center small">
+            <p class="mb-1">
+                <strong>Estudiante:</strong> Florencia Bravo |
+                <strong>Materia:</strong> Aplicaciones Híbridas
+            </p>
+            <p class="mb-0">
+                <strong>Docente:</strong> Jonathan Emanuel Cruz |
+                <strong>Comisión:</strong> DWN4AV
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
