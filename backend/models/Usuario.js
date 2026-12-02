@@ -23,6 +23,19 @@ const usuarioSchema = new mongoose.Schema({
         minlength: [2, 'La ciudad debe tener al menos 2 caracteres'],
         maxlength: [80, 'La ciudad no puede superar los 80 caracteres']
     },
+    password: {
+        type: String,
+        required: [true, 'La contraseña es obligatoria'],
+        minlength: [6, 'La contraseña debe tener al menos 6 caracteres']
+    },
+    role: {
+        type: String,
+        enum: {
+            values: ['user', 'admin'],
+            message: 'El rol debe ser user o admin'
+        },
+        default: 'user'
+    },
     fechaRegistro: {
         type: Date,
         default: Date.now
