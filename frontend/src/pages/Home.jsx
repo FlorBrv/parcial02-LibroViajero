@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { obtenerLibros } from '../service/api.js';
 import AlertMessage from '../components/AlertMessage.jsx';
+import BookCard from '../components/BookCard.jsx';
 import logo from '../assets/logo.png';
 import plazaLibro from '../assets/plaza-libro.png';
 import lecturaArbol from '../assets/lectura-arbol.png';
@@ -155,19 +156,7 @@ function Home() {
           ) : (
             <div className="grid-3">
               {libros.map((libro) => (
-                <article key={libro._id} className="libro-card">
-                  <div>
-                    <span className="badge badge-genero">{libro.genero}</span>
-                    <h3 className="libro-card-titulo" style={{ marginTop: '10px' }}>
-                      {libro.titulo}
-                    </h3>
-                    <p className="libro-card-autor">{libro.autor}</p>
-                    <p className="libro-card-descripcion">{libro.descripcion}</p>
-                  </div>
-                  <div>
-                    <Link to="/catalogo">Ver en el catálogo &gt;</Link>
-                  </div>
-                </article>
+                <BookCard key={libro._id} libro={libro} />
               ))}
             </div>
           )}

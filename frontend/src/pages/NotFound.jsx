@@ -12,9 +12,6 @@ function NotFound() {
         />
         <span className="section-eyebrow">Error 404</span>
         <h1>Página no encontrada</h1>
-        <p className="text-muted">
-          Parece que esta historia siguió viaje por otro camino.
-        </p>
         <Link to="/" className="btn btn-primary">
           Volver al inicio
         </Link>

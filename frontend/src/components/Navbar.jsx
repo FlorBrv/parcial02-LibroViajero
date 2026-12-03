@@ -1,6 +1,5 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
-import mascota from '../assets/mascota.png';
 
 function Navbar() {
   const { autenticado, user, logout } = useAuth();
@@ -15,12 +14,7 @@ function Navbar() {
     <header className="navbar">
       <div className="container navbar-inner">
         <Link to="/" className="navbar-brand">
-          <img
-            src={mascota}
-            alt="Mascota de LibroViajero"
-            className="navbar-brand-icon"
-          />
-          <span>LibroViajero</span>
+          LibroViajero
         </Link>
 
         <nav className="navbar-links" aria-label="Navegación principal">

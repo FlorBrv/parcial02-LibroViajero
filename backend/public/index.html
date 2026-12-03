@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>API LibroViajero</title>
+    <title>API LibroViajero — Parcial 2</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -16,15 +16,11 @@
                         Los libros no terminan en la última página, comienzan un nuevo viaje.
                     </h1>
                     <p class="lead texto-descripcion mb-4">
-                        <strong class="fw-bold">LibroViajero</strong> es una plataforma diseñada para fomentar la circulación de libros físicos, permitiendo que cada ejemplar encuentre nuevos lectores y continúe su recorrido. <br>
-
-                        Cada usuario podrá registrar sus libros y poner sus ejemplares a disposición de la comunidad. A través de una identificación única, será posible conocer su disponibilidad, ubicación y seguir su recorrido a medida que pasa de un lector a otro. <br>
-
-                        La iniciativa busca promover el acceso a la lectura, la reutilización de libros y el consumo responsable.
+                        <strong class="fw-bold">LibroViajero-Parcial 2</strong> fomenta la circulación y reutilización de libros físicos en espacios públicos. Cuenta con autenticación JWT, contraseñas hasheadas con bcrypt, control de roles y circulación mediante códigos únicos generados automáticamente.
                     </p>
                     <div class="d-flex flex-wrap gap-2">
-                        <a href="/api/libros" target="_blank" class="btn btn-principal">Ver libros</a>
-                        <a href="/api/ejemplares?estado=disponible" target="_blank" class="btn btn-secundario">Ejemplares disponibles</a>     
+                        <a href="/api/libros" target="_blank" class="btn btn-principal">Ver catálogo público (GET)</a>
+                        <a href="#endpoints" class="btn btn-secundario">Ver todos los endpoints</a>
                     </div>
                 </div>
                 <div class="col-lg-6 text-center">
@@ -33,53 +29,6 @@
             </div>
         </header>
 
-        <!-- Accesos directos a los endpoints GET -->
-        <section class="mb-5">
-            <h2 class="h4 seccion-titulo mb-3">Accesos rápidos a la API (GET)</h2>
-            <div class="row g-3">
-                <div class="col-md-4">
-                    <div class="card tarjeta-api h-100 shadow-sm">
-                        <div class="card-body">
-                            <h3 class="h5 card-title titulo-tarjeta">Usuarios</h3>
-                            <p class="card-text text-muted small">Lectores que registran ejemplares físicos.</p>
-                            <ul class="list-unstyled mb-0">
-                                <li><a href="/api/usuarios" target="_blank">/api/usuarios</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="card tarjeta-api h-100 shadow-sm">
-                        <div class="card-body">
-                            <h3 class="h5 card-title titulo-tarjeta">Libros</h3>
-                            <p class="card-text text-muted small">Catálogo general, filtros y búsqueda por título.</p>
-                            <ul class="list-unstyled mb-0">
-                                <li><a href="/api/libros" target="_blank">/api/libros</a></li>
-                                <li><a href="/api/libros?genero=Novela" target="_blank">/api/libros?genero=Novela</a></li>
-                                <li><a href="/api/libros?titulo=rayuela" target="_blank">/api/libros?titulo=rayuela</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="card tarjeta-api h-100 shadow-sm">
-                        <div class="card-body">
-                            <h3 class="h5 card-title titulo-tarjeta">Ejemplares</h3>
-                            <p class="card-text text-muted small">Copias físicas, estado y ubicación actual.</p>
-                            <ul class="list-unstyled mb-0">
-                                <li><a href="/api/ejemplares" target="_blank">/api/ejemplares</a></li>
-                                <li><a href="/api/ejemplares?estado=disponible" target="_blank">/api/ejemplares?estado=disponible</a></li>
-                                <li><a href="/api/ejemplares?ubicacion=CABA" target="_blank">/api/ejemplares?ubicacion=CABA</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Documentación de todos los endpoints -->
         <section id="endpoints" class="mb-4">
             <h2 class="h4 seccion-titulo mb-3">Listado completo de endpoints</h2>
             <div class="table-responsive rounded-3 shadow-sm">
@@ -88,89 +37,148 @@
                         <tr>
                             <th>Método</th>
                             <th>Endpoint</th>
+                            <th>Acceso</th>
                             <th>Descripción</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><span class="badge bg-success">GET</span></td>
-                            <td><code><a href="/api/usuarios" target="_blank">/api/usuarios</a></code></td>
-                            <td>Listar todos los usuarios</td>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td><code>/api/auth/register</code></td>
+                            <td>Público</td>
+                            <td>Registro de usuario con contraseña hasheada (rol <code>user</code>)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td><code>/api/auth/login</code></td>
+                            <td>Público</td>
+                            <td>Inicio de sesión y emisión de token JWT</td>
                         </tr>
                         <tr>
                             <td><span class="badge bg-success">GET</span></td>
-                            <td><code>/api/usuarios/:id</code></td>
-                            <td>Obtener un usuario por ID</td>
+                            <td><code>/api/usuarios/me</code></td>
+                            <td>JWT</td>
+                            <td>Perfil del usuario autenticado (sin contraseña)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-warning text-dark">PUT</span></td>
+                            <td><code>/api/usuarios/me</code></td>
+                            <td>JWT</td>
+                            <td>Actualizar datos propios del perfil</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td><code>/api/usuarios</code></td>
+                            <td>Admin</td>
+                            <td>Listar todos los usuarios (sin contraseñas)</td>
                         </tr>
                         <tr>
                             <td><span class="badge bg-primary">POST</span></td>
                             <td><code>/api/usuarios</code></td>
-                            <td>Crear un nuevo usuario</td>
+                            <td>Admin</td>
+                            <td>Crear usuario con rol configurable</td>
                         </tr>
                         <tr>
                             <td><span class="badge bg-warning text-dark">PUT</span></td>
                             <td><code>/api/usuarios/:id</code></td>
-                            <td>Actualizar un usuario existente</td>
+                            <td>Admin</td>
+                            <td>Actualizar datos o rol de un usuario</td>
                         </tr>
                         <tr>
                             <td><span class="badge bg-danger">DELETE</span></td>
                             <td><code>/api/usuarios/:id</code></td>
-                            <td>Eliminar un usuario (si no tiene ejemplares asociados)</td>
+                            <td>Admin</td>
+                            <td>Eliminar usuario (si no tiene ejemplares propios ni en lectura)</td>
                         </tr>
                         <tr>
                             <td><span class="badge bg-success">GET</span></td>
                             <td><code><a href="/api/libros" target="_blank">/api/libros</a></code></td>
-                            <td>Listar libros (acepta filtros <code>?titulo=</code>, <code>?autor=</code>, <code>?genero=</code>)</td>
+                            <td>Público</td>
+                            <td>Listar libros con filtros <code>?titulo=</code>, <code>?autor=</code>, <code>?genero=</code></td>
                         </tr>
                         <tr>
                             <td><span class="badge bg-success">GET</span></td>
                             <td><code>/api/libros/:id</code></td>
-                            <td>Obtener un libro por ID</td>
+                            <td>Público</td>
+                            <td>Obtener detalle de un libro</td>
                         </tr>
                         <tr>
                             <td><span class="badge bg-success">GET</span></td>
                             <td><code>/api/libros/:id/ejemplares</code></td>
-                            <td>Listar los ejemplares de un libro (acepta <code>?estado=</code>)</td>
+                            <td>JWT</td>
+                            <td>Listar ejemplares del libro (acepta <code>?estado=</code>; oculta código a terceros)</td>
                         </tr>
                         <tr>
                             <td><span class="badge bg-primary">POST</span></td>
                             <td><code>/api/libros</code></td>
+                            <td>JWT</td>
                             <td>Crear un nuevo libro</td>
                         </tr>
                         <tr>
                             <td><span class="badge bg-warning text-dark">PUT</span></td>
                             <td><code>/api/libros/:id</code></td>
+                            <td>Admin</td>
                             <td>Actualizar un libro existente</td>
                         </tr>
                         <tr>
                             <td><span class="badge bg-danger">DELETE</span></td>
                             <td><code>/api/libros/:id</code></td>
+                            <td>Admin</td>
                             <td>Eliminar un libro (si no tiene ejemplares asociados)</td>
                         </tr>
                         <tr>
                             <td><span class="badge bg-success">GET</span></td>
-                            <td><code><a href="/api/ejemplares" target="_blank">/api/ejemplares</a></code></td>
-                            <td>Listar ejemplares (acepta filtros <code>?estado=</code>, <code>?ubicacion=</code>, <code>?codigo=</code>)</td>
+                            <td><code>/api/ejemplares</code></td>
+                            <td>JWT</td>
+                            <td>Listar ejemplares (<code>?estado=</code>, <code>?ubicacion=</code>; <code>?codigo=</code> solo Admin)</td>
                         </tr>
                         <tr>
                             <td><span class="badge bg-success">GET</span></td>
-                            <td><code>/api/ejemplares/:id</code></td>
-                            <td>Obtener un ejemplar por ID</td>
+                            <td><code>/api/ejemplares/mios</code></td>
+                            <td>JWT</td>
+                            <td>Listar ejemplares registrados por el usuario autenticado</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td><code>/api/ejemplares/mis-lecturas</code></td>
+                            <td>JWT</td>
+                            <td>Listar ejemplares en lectura por el usuario autenticado</td>
                         </tr>
                         <tr>
                             <td><span class="badge bg-primary">POST</span></td>
                             <td><code>/api/ejemplares</code></td>
-                            <td>Registrar un nuevo ejemplar físico</td>
+                            <td>JWT</td>
+                            <td>Registrar un ejemplar físico (genera código aleatorio <code>LV-XXXXXXXX</code>)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td><code>/api/ejemplares/hallazgo</code></td>
+                            <td>JWT</td>
+                            <td>Registrar hallazgo por código único (actualización atómica anti-concurrencia)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td><code>/api/ejemplares/:id/liberar</code></td>
+                            <td>Lector actual</td>
+                            <td>Liberar ejemplar actualizando su nueva ubicación pública</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-info text-dark">PATCH</span></td>
+                            <td><code>/api/ejemplares/:id/retirar</code></td>
+                            <td>Propietario / Admin</td>
+                            <td>Retirar un ejemplar de circulación</td>
                         </tr>
                         <tr>
                             <td><span class="badge bg-warning text-dark">PUT</span></td>
                             <td><code>/api/ejemplares/:id</code></td>
-                            <td>Actualizar estado, ubicación o datos de un ejemplar</td>
+                            <td>Propietario / Admin</td>
+                            <td>Actualizar obra o ubicación pública (código y propietario inmutables)</td>
                         </tr>
                         <tr>
                             <td><span class="badge bg-danger">DELETE</span></td>
                             <td><code>/api/ejemplares/:id</code></td>
-                            <td>Eliminar un ejemplar por ID</td>
+                            <td>Propietario / Admin</td>
+                            <td>Eliminar ejemplar (bloqueado si está en lectura)</td>
                         </tr>
                     </tbody>
                 </table>

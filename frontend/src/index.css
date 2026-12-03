@@ -108,7 +108,7 @@ img {
   flex: 1;
 }
 
-/* Botones reutilizables (altura mínima 44px, radio 24px según manual de marca) */
+/* Botones reutilizables */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -280,7 +280,6 @@ img {
   color: var(--ink);
 }
 
-/* Badges de estado (siempre texto claro, no solo color) */
 .badge {
   display: inline-flex;
   align-items: center;

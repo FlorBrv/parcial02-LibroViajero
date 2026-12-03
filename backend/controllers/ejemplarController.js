@@ -87,11 +87,11 @@ class EjemplarController {
 
     async create(req, res) {
         try {
-            const { codigo, libro, ubicacion } = req.body;
+            const { libro, ubicacion } = req.body;
 
-            if (!codigo || !libro || !ubicacion) {
+            if (!libro || !ubicacion) {
                 return res.status(400).json({
-                    message: 'Faltan campos obligatorios (codigo, libro y ubicacion)'
+                    message: 'Faltan campos obligatorios (libro y ubicacion)'
                 });
             }
 
@@ -109,7 +109,7 @@ class EjemplarController {
             }
 
             const ejemplar = await ejemplarService.crear(
-                { codigo, libro, ubicacion },
+                { libro, ubicacion },
                 req.user
             );
 
@@ -256,11 +256,11 @@ class EjemplarController {
                 });
             }
 
-            const { codigo, libro, ubicacion } = req.body;
+            const { libro, ubicacion } = req.body;
 
-            if (!codigo || !libro || !ubicacion) {
+            if (!libro || !ubicacion) {
                 return res.status(400).json({
-                    message: 'Faltan campos obligatorios (codigo, libro y ubicacion)'
+                    message: 'Faltan campos obligatorios (libro y ubicacion)'
                 });
             }
 
@@ -279,7 +279,7 @@ class EjemplarController {
 
             const ejemplar = await ejemplarService.actualizar(
                 id,
-                { codigo, libro, ubicacion },
+                { libro, ubicacion },
                 req.user
             );
 

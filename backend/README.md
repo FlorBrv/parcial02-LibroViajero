@@ -1,22 +1,15 @@
-## Aplicaciones Hibridas
+# LibroViajero — Backend (API REST)
 
-## Parcial 1 - Libro Viajero
+API REST desarrollada con **Node.js**, **Express 5**, **MongoDB (Mongoose)**, **bcrypt** y **JWT** para el Segundo Parcial de Aplicaciones Híbridas.
 
-Libro Viajero: Permite administrar un catálogo de libros y registrar ejemplares físicos asociados a cada obra y a su propietario original, facilitando consultar su disponibilidad y ubicación actual mientras circulan entre lectores.
+Para la documentación completa del proyecto Full Stack --> README principal
 
+## Datos académicos
 
--Almuna:Florencia Bravo
--Materia: Aplicaciones Híbridas
--Profesor: Jonathan Emanuel Cruz
--Comisión: DWN4AV
--Año: 2026
+- **Alumna:** Florencia Bravo
+- **Materia:** Aplicaciones Híbridas
+- **Docente:** Jonathan Emanuel Cruz
+- **Comisión:** DWN4AV
+- **Año:** 2026
 
-## Tecnologías utilizadas
-
--Node.js-(ES Modules)
--Express 5
--ongoDB(MongoDB Atlas)
--Mongoose
--Dotenv
--HTML5, CSS3 y Bootstrap 5 (CDN) para la portada informativa en `/`
 

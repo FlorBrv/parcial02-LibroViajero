@@ -1,7 +1,26 @@
+import crypto from 'crypto';
 import Ejemplar from '../models/Ejemplar.js';
 import Libro from '../models/Libro.js';
 
 export const ESTADOS_VALIDOS = ['disponible', 'en_lectura', 'retirado'];
+
+const CARACTERES_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+const generarCodigoUnico = async () => {
+    for (let intento = 0; intento < 10; intento++) {
+        const bytes = crypto.randomBytes(8);
+        let sufijo = '';
+        for (let i = 0; i < 8; i++) {
+            sufijo += CARACTERES_CODIGO[bytes[i] % CARACTERES_CODIGO.length];
+        }
+        const codigo = `LV-${sufijo}`;
+        const existe = await Ejemplar.findOne({ codigo });
+        if (!existe) {
+            return codigo;
+        }
+    }
+    throw new Error('No se pudo generar un código único para el ejemplar');
+};
 
 const crearError = (message, status) => {
     const error = new Error(message);
@@ -161,7 +180,7 @@ class EjemplarService {
     async registrarHallazgo(codigo, usuarioActual) {
         const codigoNormalizado = codigo.trim().toUpperCase();
 
-        // Actualización atómica: evita hallazgos simultáneos sobre un mismo ejemplar
+        // evita hallazgos simultáneos sobre un mismo ejemplar
         const ejemplarActualizado = await Ejemplar.findOneAndUpdate(
             {
                 codigo: codigoNormalizado,
@@ -276,13 +295,15 @@ class EjemplarService {
         return formatearEjemplarParaUsuario(ejemplarRetirado, usuarioActual);
     }
 
-    async crear({ codigo, libro, ubicacion }, usuarioActual) {
+    async crear({ libro, ubicacion }, usuarioActual) {
         const libroExiste = await Libro.findById(libro);
         if (!libroExiste) {
             throw crearError('El libro indicado no existe', 404);
         }
 
-        // El propietario siempre se toma del usuario autenticado (JWT)
+        // El código se genera automáticamente y el propietario se toma del JWT
+        const codigo = await generarCodigoUnico();
+
         const nuevoEjemplar = await Ejemplar.create({
             codigo,
             libro,
@@ -306,7 +327,7 @@ class EjemplarService {
         return formatearEjemplarParaUsuario(ejemplarPopulado, usuarioActual);
     }
 
-    async actualizar(id, { codigo, libro, ubicacion }, usuarioActual) {
+    async actualizar(id, { libro, ubicacion }, usuarioActual) {
         const ejemplarExistente = await Ejemplar.findById(id);
         if (!ejemplarExistente) {
             return null;
@@ -334,11 +355,10 @@ class EjemplarService {
             throw crearError('El libro indicado no existe', 404);
         }
 
-        // No se modifica propietario, estado ni lectorActual desde el PUT general
+        // No se modifica codigo, propietario, estado ni lectorActual desde el PUT general
         const ejemplarActualizado = await Ejemplar.findByIdAndUpdate(
             id,
             {
-                codigo,
                 libro,
                 ubicacion: {
                     provincia: ubicacion.provincia,
