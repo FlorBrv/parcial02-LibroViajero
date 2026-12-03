@@ -1,27 +1,12 @@
 import mongoose from 'mongoose';
-import Libro from '../models/Libro.js';
-import Ejemplar from '../models/Ejemplar.js';
-
-const ESTADOS_VALIDOS = ['disponible', 'prestado', 'reservado'];
+import libroService from '../services/libroService.js';
+import ejemplarService from '../services/ejemplarService.js';
 
 class LibroController {
     async getAll(req, res) {
         try {
             const { titulo, autor, genero } = req.query;
-            const filtro = {};
-
-            // Filtro según los parámetros que lleguen por query
-            if (titulo) {
-                filtro.titulo = { $regex: titulo, $options: 'i' };
-            }
-            if (autor) {
-                filtro.autor = { $regex: autor, $options: 'i' };
-            }
-            if (genero) {
-                filtro.genero = { $regex: genero, $options: 'i' };
-            }
-
-            const libros = await Libro.find(filtro).sort({ titulo: 1 });
+            const libros = await libroService.obtenerTodos({ titulo, autor, genero });
 
             res.status(200).json({
                 message: 'success',
@@ -45,33 +30,22 @@ class LibroController {
                 });
             }
 
-            const libroExiste = await Libro.findById(id);
-            if (!libroExiste) {
-                return res.status(404).json({
-                    message: 'Libro no encontrado'
-                });
-            }
-
-            const filtro = { libro: id };
-            if (estado) {
-                const estadoNormalizado = estado.toLowerCase();
-                if (!ESTADOS_VALIDOS.includes(estadoNormalizado)) {
-                    return res.status(400).json({
-                        message: 'El estado debe ser disponible, prestado o reservado'
-                    });
-                }
-                filtro.estado = estadoNormalizado;
-            }
-
-            const ejemplares = await Ejemplar.find(filtro)
-                .populate('libro')
-                .populate('propietario');
+            const ejemplares = await ejemplarService.obtenerPorLibro(
+                id,
+                { estado },
+                req.user
+            );
 
             res.status(200).json({
                 message: 'success',
                 data: ejemplares
             });
         } catch (error) {
+            if (error.status) {
+                return res.status(error.status).json({
+                    message: error.message
+                });
+            }
             res.status(500).json({
                 message: 'Error al obtener los ejemplares del libro'
             });
@@ -88,7 +62,7 @@ class LibroController {
                 });
             }
 
-            const libro = await Libro.findById(id);
+            const libro = await libroService.obtenerPorId(id);
 
             if (!libro) {
                 return res.status(404).json({
@@ -117,7 +91,7 @@ class LibroController {
                 });
             }
 
-            const libro = await Libro.create({
+            const libro = await libroService.crear({
                 titulo,
                 autor,
                 genero,
@@ -160,11 +134,12 @@ class LibroController {
                 });
             }
 
-            const libro = await Libro.findByIdAndUpdate(
-                id,
-                { titulo, autor, genero, descripcion },
-                { returnDocument: 'after', runValidators: true }
-            );
+            const libro = await libroService.actualizar(id, {
+                titulo,
+                autor,
+                genero,
+                descripcion
+            });
 
             if (!libro) {
                 return res.status(404).json({
@@ -200,15 +175,7 @@ class LibroController {
                 });
             }
 
-            // Nose puede borrar un libro si todavía tiene ejemplares cargados
-            const ejemplares = await Ejemplar.find({ libro: id });
-            if (ejemplares.length > 0) {
-                return res.status(400).json({
-                    message: 'No se puede eliminar un libro que tiene ejemplares asociados'
-                });
-            }
-
-            const libro = await Libro.findByIdAndDelete(id);
+            const libro = await libroService.eliminar(id);
 
             if (!libro) {
                 return res.status(404).json({
@@ -220,6 +187,11 @@ class LibroController {
                 message: 'Libro eliminado correctamente'
             });
         } catch (error) {
+            if (error.status) {
+                return res.status(error.status).json({
+                    message: error.message
+                });
+            }
             res.status(500).json({
                 message: 'Error al eliminar el libro'
             });

@@ -1,0 +1,347 @@
+:root {
+  --primary: #AA2057;
+  --primary-hover: #8C1747;
+  --secondary: #CD5685;
+  --secondary-hover: #B44269;
+  --cream: #FFF3CA;
+  --ink: #490E24;
+  --ink-muted: #6B3A4C;
+  --soft: #F5DBE3;
+  --background: #FFFAF0;
+  --white: #FFFFFF;
+  --border-soft: #E9C7D3;
+  --radius: 16px;
+  --radius-btn: 24px;
+  --font-body: "Nunito Sans", sans-serif;
+  --font-title: "Fraunces", serif;
+  --shadow-soft: 0 8px 24px rgba(73, 14, 36, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-title);
+  color: var(--primary);
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+}
+
+p {
+  margin-top: 0;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.main-content {
+  flex: 1;
+}
+
+/* Botones reutilizables (altura mínima 44px, radio 24px según manual de marca) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 24px;
+  border-radius: var(--radius-btn);
+  border: 2px solid transparent;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  color: var(--white);
+}
+
+.btn-secondary {
+  background-color: var(--soft);
+  color: var(--ink);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #ECC5D2;
+  color: var(--ink);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.btn-danger {
+  background-color: var(--ink);
+  color: var(--white);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #6B1636;
+  color: var(--white);
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+/* Tarjetas */
+.card {
+  background-color: var(--white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.card-soft {
+  background-color: var(--soft);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.card-cream {
+  background-color: var(--cream);
+  border: 1px solid #F0DFAA;
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+/* Formularios accesibles */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-soft);
+  background-color: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--primary);
+}
+
+.form-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-help {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+/* Alertas */
+.alert {
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+  border: 1.5px solid transparent;
+}
+
+.alert-error {
+  background-color: #FDE8EE;
+  border-color: var(--primary);
+  color: var(--ink);
+}
+
+.alert-success {
+  background-color: var(--cream);
+  border-color: #C9A23D;
+  color: var(--ink);
+}
+
+.alert-info {
+  background-color: var(--soft);
+  border-color: var(--secondary);
+  color: var(--ink);
+}
+
+/* Badges de estado (siempre texto claro, no solo color) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.badge-disponible {
+  background-color: var(--cream);
+  color: var(--ink);
+  border: 1px solid #DEC87E;
+}
+
+.badge-en-lectura {
+  background-color: var(--soft);
+  color: var(--primary);
+  border: 1px solid var(--secondary);
+}
+
+.badge-retirado {
+  background-color: #EFE6E9;
+  color: var(--ink-muted);
+  border: 1px solid #D4BCC5;
+}
+
+.badge-genero {
+  background-color: var(--soft);
+  color: var(--primary);
+}
+
+.text-muted {
+  color: var(--ink-muted);
+}
+
+.section {
+  padding: 56px 0;
+}
+
+.section-header {
+  margin-bottom: 32px;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 36px 0;
+  }
+}

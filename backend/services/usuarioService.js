@@ -67,9 +67,14 @@ class UsuarioService {
     }
 
     async eliminar(id) {
-        const ejemplares = await Ejemplar.find({ propietario: id });
+        const ejemplares = await Ejemplar.find({
+            $or: [{ propietario: id }, { lectorActual: id }]
+        });
         if (ejemplares.length > 0) {
-            throw crearError('No se puede eliminar un usuario que tiene ejemplares asociados', 400);
+            throw crearError(
+                'No se puede eliminar un usuario que tiene ejemplares propios o en lectura',
+                400
+            );
         }
 
         return await Usuario.findByIdAndDelete(id).select('-password');
