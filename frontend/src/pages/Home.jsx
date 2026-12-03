@@ -35,7 +35,6 @@ function Home() {
 
   return (
     <div>
-      {/* 01. Hero */}
       <section className="hero">
         <div className="container hero-grid">
           <div>
@@ -72,7 +71,6 @@ function Home() {
         </div>
       </section>
 
-      {/* 02. Cómo funciona */}
       <section className="section">
         <div className="container">
           <div className="section-header">
@@ -130,7 +128,6 @@ function Home() {
         </div>
       </section>
 
-      {/* 03. Vista previa del catálogo de libros (sin ejemplares ni ubicaciones para visitantes) */}
       <section className="section">
         <div className="container">
           <div className="section-header">
@@ -163,7 +160,6 @@ function Home() {
         </div>
       </section>
 
-      {/* 04. La etiqueta física */}
       <section className="section etiqueta-section">
         <div className="container etiqueta-grid">
           <div>
@@ -196,7 +192,6 @@ function Home() {
         </div>
       </section>
 
-      {/* 05. Invitación a participar */}
       <section className="section">
         <div className="container">
           <div className="cta-banner">

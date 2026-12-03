@@ -327,7 +327,7 @@ class EjemplarController {
                 });
             }
 
-            const ejemplar = await ejemplarService.eliminar(id, req.user);
+            const ejemplar = await ejemplarService.eliminar(id);
 
             if (!ejemplar) {
                 return res.status(404).json({

@@ -49,14 +49,6 @@ class AuthService {
             throw crearError('Credenciales inválidas', 401);
         }
 
-        // Resguardo para usuarios heredados del Parcial 1 que aún no tienen contraseña
-        if (!usuario.password) {
-            throw crearError(
-                'Este usuario no tiene contraseña configurada. Registrate con otro email o consultá con un administrador',
-                401
-            );
-        }
-
         const esValida = await bcrypt.compare(password, usuario.password);
         if (!esValida) {
             throw crearError('Credenciales inválidas', 401);

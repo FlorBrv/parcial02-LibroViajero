@@ -4,15 +4,9 @@ import Libro from '../models/Libro.js';
 
 export const ESTADOS_VALIDOS = ['disponible', 'en_lectura', 'retirado'];
 
-const CARACTERES_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-
 const generarCodigoUnico = async () => {
     for (let intento = 0; intento < 10; intento++) {
-        const bytes = crypto.randomBytes(8);
-        let sufijo = '';
-        for (let i = 0; i < 8; i++) {
-            sufijo += CARACTERES_CODIGO[bytes[i] % CARACTERES_CODIGO.length];
-        }
+        const sufijo = crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase();
         const codigo = `LV-${sufijo}`;
         const existe = await Ejemplar.findOne({ codigo });
         if (!existe) {
@@ -45,21 +39,16 @@ export const validarUbicacionPublica = (ubicacion) => {
 export const formatearEjemplarParaUsuario = (ejemplarDoc, usuarioActual) => {
     const ejemplar = ejemplarDoc.toObject ? ejemplarDoc.toObject() : { ...ejemplarDoc };
 
-    const propietarioId = ejemplar.propietario?._id
-        ? String(ejemplar.propietario._id)
-        : String(ejemplar.propietario);
-
+    const propietarioId = String(ejemplar.propietario?._id || ejemplar.propietario);
     const lectorActualId = ejemplar.lectorActual
-        ? ejemplar.lectorActual._id
-            ? String(ejemplar.lectorActual._id)
-            : String(ejemplar.lectorActual)
+        ? String(ejemplar.lectorActual?._id || ejemplar.lectorActual)
         : null;
-
     const userId = String(usuarioActual.id);
+
     const puedeVerCodigo =
         usuarioActual.role === 'admin' ||
         propietarioId === userId ||
-        (lectorActualId !== null && lectorActualId === userId);
+        lectorActualId === userId;
 
     if (!puedeVerCodigo) {
         delete ejemplar.codigo;
@@ -259,21 +248,11 @@ class EjemplarService {
             return null;
         }
 
-        const esAdmin = usuarioActual.role === 'admin';
-        const esPropietario = String(ejemplarExistente.propietario) === String(usuarioActual.id);
-
-        if (!esAdmin && !esPropietario) {
-            throw crearError(
-                'Solo el propietario original o un administrador puede retirar este ejemplar',
-                403
-            );
-        }
-
         if (ejemplarExistente.estado === 'retirado') {
             throw crearError('El ejemplar ya se encuentra retirado de circulación', 400);
         }
 
-        if (!esAdmin && ejemplarExistente.estado === 'en_lectura') {
+        if (usuarioActual.role !== 'admin' && ejemplarExistente.estado === 'en_lectura') {
             throw crearError(
                 'No podés retirar un ejemplar mientras otro lector lo tiene en lectura',
                 400
@@ -333,17 +312,7 @@ class EjemplarService {
             return null;
         }
 
-        const esAdmin = usuarioActual.role === 'admin';
-        const esPropietario = String(ejemplarExistente.propietario) === String(usuarioActual.id);
-
-        if (!esAdmin && !esPropietario) {
-            throw crearError(
-                'Solo el propietario original o un administrador puede modificar este ejemplar',
-                403
-            );
-        }
-
-        if (!esAdmin && ejemplarExistente.estado === 'en_lectura') {
+        if (usuarioActual.role !== 'admin' && ejemplarExistente.estado === 'en_lectura') {
             throw crearError(
                 'No podés modificar los datos de un ejemplar mientras está en lectura',
                 400
@@ -377,20 +346,10 @@ class EjemplarService {
         return formatearEjemplarParaUsuario(ejemplarActualizado, usuarioActual);
     }
 
-    async eliminar(id, usuarioActual) {
+    async eliminar(id) {
         const ejemplarExistente = await Ejemplar.findById(id);
         if (!ejemplarExistente) {
             return null;
-        }
-
-        const esAdmin = usuarioActual.role === 'admin';
-        const esPropietario = String(ejemplarExistente.propietario) === String(usuarioActual.id);
-
-        if (!esAdmin && !esPropietario) {
-            throw crearError(
-                'Solo el propietario original o un administrador puede eliminar este ejemplar',
-                403
-            );
         }
 
         if (ejemplarExistente.estado === 'en_lectura') {

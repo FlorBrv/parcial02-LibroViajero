@@ -15,8 +15,7 @@ export async function fetchPublico(endpoint, options = {}) {
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
-    const detalleErrores = Array.isArray(data?.errors) ? `: ${data.errors.join('. ')}` : '';
-    throw new Error((data?.message || 'Error al comunicarse con el servidor') + detalleErrores);
+    throw new Error(data?.message || 'Error al comunicarse con el servidor');
   }
 
   return data;
@@ -32,7 +31,7 @@ export async function fetchPrivado(endpoint, options = {}) {
   const headers = new Headers(options.headers || {});
   headers.set('Authorization', `Bearer ${token}`);
 
-  if (options.body && !(options.body instanceof FormData) && !headers.has('Content-Type')) {
+  if (options.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
 
@@ -52,8 +51,7 @@ export async function fetchPrivado(endpoint, options = {}) {
   }
 
   if (!response.ok) {
-    const detalleErrores = Array.isArray(data?.errors) ? `: ${data.errors.join('. ')}` : '';
-    throw new Error((data?.message || 'Error del servidor') + detalleErrores);
+    throw new Error(data?.message || 'Error del servidor');
   }
 
   return data;
