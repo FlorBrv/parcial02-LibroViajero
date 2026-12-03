@@ -6,7 +6,7 @@ La idea del proyecto es que cada persona pueda registrar un ejemplar y dejarlo e
 
 A diferencia de una biblioteca tradicional, los libros no tienen una fecha de devolución ni deben regresar a su dueño original, sino que pueden seguir circulando de lector en lector.
 
-## Datos de la alumna
+## Datos
 
 - **Alumna:** Florencia Bravo
 - **Materia:** Aplicaciones Híbridas
